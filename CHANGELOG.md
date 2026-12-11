@@ -1,3 +1,8 @@
+### 1.7.0
+* API base URL setting: every endpoint is built from one base URL. Set it per client (setApiBaseUrl, or the new optional baseUrl constructor argument, e.g. new selectpdf.HtmlToPdfClient(apiKey, baseUrl)), for all clients (selectpdf.setGlobalApiBaseUrl) or with the SELECTPDF_API_BASE_URL environment variable. A base URL set in code takes precedence over the environment variable. getApiBaseUrl() returns the base URL in use; DEFAULT_API_BASE_URL is exported.
+* The default base URL is unchanged (https://selectpdf.com), so nothing changes for code that does not set it.
+* Endpoints set with setApiEndpoint, setApiAsyncEndpoint or setApiWebElementsEndpoint (or assigned directly) still take precedence over the base URL.
+
 ### 1.6.0
 * Accessible PDF and PDF standards on HtmlToPdfClient: setTagged, setPdfStandard (PdfStandard: Full, PdfA, PdfA2B, PdfA3A, PdfA3B, PdfA3U, PdfX, PdfSiqQ_A, PdfSiqQ_B) and setDocumentLanguage. Tagged output needs the Blink or Chromium engine; when no engine is set, the API promotes the conversion to Chromium.
 * Electronic invoicing: new InvoiceClient creates ZUGFeRD / Factur-X hybrid invoices - one PDF/A-3 document with the invoice XML embedded. setInvoiceXmlFile / setInvoiceXml, setZugferdProfile, setZugferdRelationship, setZugferdSchema (ZugferdProfile, ZugferdRelationship, ZugferdSchema) and the createFromUrl / createFromHtmlString methods (with ToFile and Async variants). Requires an API key.
